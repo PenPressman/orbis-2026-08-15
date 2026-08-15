@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Orb Drop</title>
+<style>
+  :root { --bg: #0b0f1a; --panel: #141a2e; --ink: #e8ecff; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: radial-gradient(1200px 800px at 50% -10%, #1b2140, #0b0f1a 60%);
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    -webkit-user-select: none; user-select: none;
+    touch-action: none;
+  }
+  #wrap {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 12px; padding: 16px; min-height: 100%;
+  }
+  header { text-align: center; }
+  h1 {
+    margin: 0; font-size: 28px; letter-spacing: 2px;
+    background: linear-gradient(90deg, #8be9fd, #a29bfe, #fd79a8);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  #sub { margin: 2px 0 0; font-size: 12px; opacity: .6; }
+  #hud {
+    display: flex; gap: 20px; align-items: center; font-size: 15px;
+  }
+  #hud b { font-size: 20px; }
+  #stage-holder { position: relative; }
+  canvas {
+    background: linear-gradient(#0d1330, #0a0d18);
+    background-color: #0c1120;
+    border: 2px solid #2a3358;
+    border-radius: 14px;
+    box-shadow: 0 0 40px rgba(120,120,255,.15) inset;
+    display: block;
+  }
+  #next {
+    display: flex; align-items: center; gap: 8px; font-size: 14px; opacity: .85;
+  }
+  #next canvas { border: none; background: none; box-shadow: none; }
+  button {
+    font: inherit; color: var(--ink); background: var(--panel);
+    border: 1px solid #2a3358; padding: 8px 16px; border-radius: 8px;
+    cursor: pointer;
+  }
+  button:hover { border-color: #4a5aa8; }
+  #overlay {
+    position: absolute; inset: 0; display: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; background: rgba(8,10,20,.82); border-radius: 14px;
+    text-align: center;
+  }
+  #overlay.show { display: flex; }
+  #overlay h2 { margin: 0; font-size: 30px; }
+  .hint { font-size: 12px; opacity: .55; max-width: 360px; text-align: center; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1>ORB&nbsp;DROP</h1>
+    <p id="sub">merge matching orbs into bigger ones — don't overflow the jar</p>
+  </header>
+
+  <div id="hud">
+    <span>Score <b id="score">0</b></span>
+    <span>Best <b id="best">0</b></span>
+    <div id="next">next <canvas id="preview" width="60" height="60"></canvas></div>
+  </div>
+
+  <div id="stage-holder">
+    <canvas id="game" width="360" height="520"></canvas>
+    <div id="overlay">
+      <h2 id="over-title">Jar Overflowed!</h2>
+      <p id="over-score" style="margin:0;font-size:16px;"></p>
+      <button id="restart">Play again</button>
+    </div>
+  </div>
+
+  <p class="hint">Move your mouse or finger to aim, click or tap to drop. Two orbs of the same kind merge into the next size up.</p>
+</div>
+
+<script src="physics.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
